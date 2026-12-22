@@ -5,3 +5,6 @@ if(form){form.addEventListener('submit',e=>{e.preventDefault();const d=new FormD
 
 const networkForm=document.querySelector('#network-form');
 if(networkForm){networkForm.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(networkForm);const subject=encodeURIComponent('Researcher / Recruiter Network Registration');const body=encodeURIComponent(`Name: ${d.get('name')}\nEmail: ${d.get('email')}\nPhone: ${d.get('phone')||'Not provided'}\nLocation: ${d.get('location')}\nCategory: ${d.get('category')}\nExperience: ${d.get('experience')}\nProfile: ${d.get('profile')||'Not provided'}\n\nExpertise / Experience:\n${d.get('expertise')}\n\nConsent: ${d.get('consent')?'Confirmed':'Not confirmed'}`);window.location.href=`mailto:shubham.behal@odravikresourcing.com?subject=${subject}&body=${body}`})}
+
+// Preselect the service in the contact enquiry form when a service CTA is used.
+(function(){const params=new URLSearchParams(window.location.search);const service=params.get("service");if(!service)return;const select=document.querySelector("#contact-form select[name=type]");if(select){const option=document.createElement("option");option.value=service;option.textContent=service;option.selected=true;select.appendChild(option);}})();
