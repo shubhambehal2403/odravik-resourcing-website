@@ -1,0 +1,4 @@
+document.querySelectorAll('.menu-toggle').forEach(button=>{button.addEventListener('click',()=>{const nav=document.querySelector('.nav');const open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));button.textContent=open?'×':'☰'})});
+document.querySelectorAll('#year').forEach(el=>el.textContent=new Date().getFullYear());
+const form=document.querySelector('#contact-form');
+if(form){form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);const subject=encodeURIComponent('Website enquiry - '+d.get('type'));const body=encodeURIComponent(`Name: ${d.get('name')}\nBusiness email: ${d.get('email')}\nCompany: ${d.get('company')||'Not provided'}\nEnquiry type: ${d.get('type')}\n\nRequirement:\n${d.get('message')}`);window.location.href=`mailto:shubham.behal@odravikresourcing.com?subject=${subject}&body=${body}`})}
