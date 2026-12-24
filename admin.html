@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Odravik Resourcing | Admin Dashboard</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f6f9;
+      color: #17243b;
+    }
+
+    header {
+      background: #14243b;
+      color: #fff;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    button {
+      border: none;
+      border-radius: 5px;
+      padding: 11px 18px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .primary {
+      background: #c8a96a;
+      color: #14243b;
+    }
+
+    .secondary {
+      background: #14243b;
+      color: white;
+    }
+
+    .danger {
+      background: #b42318;
+      color: white;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 0 20px;
+    }
+
+    .panel {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.05);
+      margin-bottom: 25px;
+    }
+
+    #loginPanel {
+      max-width: 420px;
+      margin: 70px auto;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 16px;
+      border: 1px solid #d5dbe3;
+      border-radius: 5px;
+      font: inherit;
+    }
+
+    label {
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+
+    .stat {
+      background: #fff;
+      padding: 22px;
+      border-radius: 8px;
+    }
+
+    .stat h3 {
+      margin: 0 0 10px;
+      color: #657184;
+      font-size: 14px;
+    }
+
+    .stat p {
+      font-size: 28px;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    #message {
+      margin-top: 15px;
+      color: #b42318;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 18px;
+      }
+
+      main {
+        margin: 20px auto;
+      }
+
+      .panel {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Odravik Resourcing — Admin</h1>
+  <button id="logoutButton" class="danger hidden">Log Out</button>
+</header>
+
+<main>
+
+  <section id="loginPanel" class="panel">
+    <h2>Admin Login</h2>
+    <p>Sign in to manage careers and applications.</p>
+
+    <form id="loginForm">
+      <label for="email">Admin Email</label>
+      <input type="email" id="email" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required>
+
+      <button type="submit" class="primary">Sign In</button>
+    </form>
+
+    <p id="message"></p>
+  </section>
+
+  <section id="dashboard" class="hidden">
+
+    <div class="stats">
+      <div class="stat">
+        <h3>Published Jobs</h3>
+        <p id="publishedJobsCount">—</p>
+      </div>
+
+      <div class="stat">
+        <h3>Total Applications</h3>
+        <p id="applicationsCount">—</p>
+      </div>
+    </div>
+
+    <section class="panel">
+      <h2>Job Management</h2>
+      <p>Manage your published vacancies and job listings.</p>
+      <button class="primary" id="manageJobsButton">
+        Manage Jobs
+      </button>
+    </section>
+
+    <section class="panel">
+      <h2>Applications</h2>
+      <p>Review applications submitted through the Careers page.</p>
+      <button class="secondary" id="viewApplicationsButton">
+        View Applications
+      </button>
+    </section>
+
+    <section class="panel hidden" id="jobsPanel">
+      <h2>Jobs</h2>
+      <div id="jobsList">Loading jobs...</div>
+    </section>
+
+    <section class="panel hidden" id="applicationsPanel">
+      <h2>Candidate Applications</h2>
+      <div id="applicationsList">Loading applications...</div>
+    </section>
+
+  </section>
+
+</main>
+
+<script>
+  const SUPABASE_URL = "https://ckylhkrfkiygvhhhuyfj.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_EpisfaLZIX582xWZB8Kzpw_q4She5JR";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  const loginPanel = document.getElementById("loginPanel");
+  const dashboard = document.getElementById("dashboard");
+  const logoutButton = document.getElementById("logoutButton");
+  const message = document.getElementById("message");
+
+  async function checkSession() {
+    const { data: { session } } = await supabaseClient.auth.getSession();
+
+    if (session) {
+      showDashboard();
+    } else {
+      showLogin();
+    }
+  }
+
+  function showLogin() {
+    loginPanel.classList.remove("hidden");
+    dashboard.classList.add("hidden");
+    logoutButton.classList.add("hidden");
+  }
+
+  function showDashboard() {
+    loginPanel.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+    logoutButton.classList.remove("hidden");
+    loadDashboardStats();
+  }
+
+  document.getElementById("loginForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    message.textContent = "Signing in...";
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      message.textContent = error.message;
+      return;
+    }
+
+    message.textContent = "";
+    showDashboard();
+  });
+
+  logoutButton.addEventListener("click", async () => {
+    await supabaseClient.auth.signOut();
+    showLogin();
+  });
+
+  async function loadDashboardStats() {
+    const { count: jobsCount } = await supabaseClient
+      .from("jobs")
+      .select("*", { count: "exact", head: true })
+      .eq("published", true);
+
+    const { count: applicationsCount } = await supabaseClient
+      .from("applications")
+      .select("*", { count: "exact", head: true });
+
+    document.getElementById("publishedJobsCount").textContent =
+      jobsCount ?? 0;
+
+    document.getElementById("applicationsCount").textContent =
+      applicationsCount ?? 0;
+  }
+
+  document.getElementById("manageJobsButton").addEventListener("click", () => {
+    document.getElementById("jobsPanel").classList.toggle("hidden");
+    loadJobs();
+  });
+
+  document.getElementById("viewApplicationsButton").addEventListener("click", () => {
+    document.getElementById("applicationsPanel").classList.toggle("hidden");
+    loadApplications();
+  });
+
+  async function loadJobs() {
+    const container = document.getElementById("jobsList");
+    container.textContent = "Loading jobs...";
+
+    const { data, error } = await supabaseClient
+      .from("jobs")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      container.textContent = "Unable to load jobs: " + error.message;
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      container.textContent = "No jobs found.";
+      return;
+    }
+
+    container.innerHTML = data.map(job => `
+      <div style="border-bottom:1px solid #ddd;padding:15px 0">
+        <strong>${escapeHTML(job.title)}</strong>
+        <p>${escapeHTML(job.location || "")}</p>
+        <p>Status: ${job.published ? "Published" : "Unpublished"}</p>
+      </div>
+    `).join("");
+  }
+
+  async function loadApplications() {
+    const container = document.getElementById("applicationsList");
+    container.textContent = "Loading applications...";
+
+    const { data, error } = await supabaseClient
+      .from("applications")
+      .select("*, jobs(title)")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      container.textContent = "Unable to load applications: " + error.message;
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      container.textContent = "No applications received yet.";
+      return;
+    }
+
+    container.innerHTML = data.map(application => `
+      <div style="border-bottom:1px solid #ddd;padding:15px 0">
+        <strong>${escapeHTML(application.applicant_name)}</strong>
+        <p>Email: ${escapeHTML(application.applicant_email)}</p>
+        <p>Phone: ${escapeHTML(application.applicant_phone || "")}</p>
+        <p>Position: ${escapeHTML(application.jobs?.title || "N/A")}</p>
+        <p>Status: ${escapeHTML(application.status || "New")}</p>
+      </div>
+    `).join("");
+  }
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[character]);
+  }
+
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    if (session) {
+      showDashboard();
+    } else {
+      showLogin();
+    }
+  });
+
+  checkSession();
+</script>
+
+</body>
+</html>
