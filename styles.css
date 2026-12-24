@@ -80,3 +80,10 @@
 .job-seeker-status{font-size:11px;color:var(--navy);margin:0}
 @media(max-width:900px){.job-seeker-layout{grid-template-columns:1fr;gap:35px}}
 @media(max-width:700px){.footer{grid-template-columns:1fr}.job-seeker-form .form-row{grid-template-columns:1fr}}
+
+
+/* SECURE CV UPLOAD FORM */
+.job-seeker-form input[type="file"]{background:#fff;padding:10px}
+.job-seeker-form .field-help{font-size:10px;font-weight:400;color:var(--muted);line-height:1.5}
+.hp-field{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.job-seeker-form button:disabled{opacity:.65;cursor:wait}
