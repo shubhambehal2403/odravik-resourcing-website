@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS candidates (
   preferred_role TEXT NOT NULL,
   industry TEXT NOT NULL,
   linkedin_url TEXT,
+  portfolio_url TEXT,
   summary TEXT,
   consent INTEGER NOT NULL CHECK (consent = 1),
   cv_key TEXT NOT NULL,
