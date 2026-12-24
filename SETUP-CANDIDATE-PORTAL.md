@@ -4,7 +4,7 @@ This repository uses a Cloudflare Worker with Static Assets. The candidate porta
 
 ## 1. Create the D1 database
 
-The Wrangler configuration declares a D1 resource named `odravik-candidates` with the Worker binding `DB`. Cloudflare's current Wrangler deployment flow can provision configured D1 resources when the Worker is deployed without a database ID. After the Worker deployment, check **Storage & databases → D1** and open `odravik-candidates`.
+The Wrangler configuration declares a D1 resource named `odravik-candidates` with the Worker binding `DB`. Cloudflare's current Wrangler deployment flow can provision configured D1 resources when the Worker is deployed without a database ID. The created resource may be prefixed with the Worker name. After deployment, check **Storage & databases → D1** and open the D1 database associated with this Worker.
 
 Open the database's SQL Console and run the complete SQL in:
 `migrations/0001_candidates.sql`
@@ -15,7 +15,7 @@ This creates the candidate records table and rate-limit table. If your GitHub de
 
 The Wrangler configuration declares an R2 bucket named `odravik-candidate-cvs` with the Worker binding `CANDIDATE_CVS`. Cloudflare's current Wrangler deployment flow can provision the configured bucket when the Worker is deployed.
 
-Check **Storage & databases → R2** after deployment. Keep the bucket private. Do not enable public access, a public R2.dev URL, or a public custom domain. The Worker streams CV downloads only after an authenticated admin session is verified. If automatic provisioning is not available in the connected build, create the bucket manually and connect it to the Worker using the binding name `CANDIDATE_CVS`.
+Check **Storage & databases → R2** after deployment and open the bucket associated with this Worker. Keep the bucket private. Do not enable public access, a public R2.dev URL, or a public custom domain. The Worker streams CV downloads only after an authenticated admin session is verified. If automatic provisioning is not available in the connected build, create the bucket manually and connect it to the Worker using the binding name `CANDIDATE_CVS`.
 
 ## 3. Bind both resources to the Worker
 
