@@ -1,3 +1,231 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore career opportunities at Odravik Resourcing."><title>Careers | Odravik Resourcing</title><link rel="stylesheet" href="styles.css"></head><body>
-<header class="site-header"><a class="brand" href="index.html"><img class="brand-logo" src="odravik-logo.webp" alt="Odravik Resourcing — Recruitment & Market Research Solutions"></a><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button><nav class="nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="recruitment.html">Recruitment</a><a href="market-research.html">Market Research</a><a href="network.html">Researcher Network</a><a class="active" href="careers.html">Careers</a><a class="nav-cta" href="contact.html">Contact Us</a></nav></header>
-<main><section class="page-hero"><p class="eyebrow">CAREERS AT ODRAVIK</p><h1>Build your next chapter<br><em>with us.</em></h1><p class="lead">Explore opportunities to contribute to recruitment, research, and business development. We welcome people who are curious, collaborative, and committed to quality.</p></section><section class="section narrow"><div class="job-card"><div><span class="card-index">CURRENT OPPORTUNITY</span><h2>Interested in joining Odravik?</h2><p>Our open roles may change over time. Please email your CV and a brief note about the role or area you are interested in.</p></div><a class="button gold" href="mailto:careers@odravikresourcing.com?subject=Career%20Application%20-%20Odravik%20Resourcing">Submit Your CV</a></div><p class="fine-print">Applications for vacancies within Odravik Resourcing should be sent to careers@odravikresourcing.com. This page is for Odravik's own hiring, not candidate registration for client vacancies.</p></section></main><footer class="footer"><div class="footer-brand"><a class="brand" href="index.html"><img class="brand-logo" src="odravik-logo.webp" alt="Odravik Resourcing — Recruitment & Market Research Solutions"></a><p>Recruitment and Market Research Solutions</p></div><div class="footer-links"><a href="recruitment.html">Recruitment</a><a href="market-research.html">Market Research</a><a href="network.html">Researcher Network</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a></div><div class="footer-bottom"><span>© <span id="year"></span> Odravik Resourcing. All rights reserved.</span><span>India · Supporting domestic and international engagements</span></div></footer><script src="script.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers | Odravik Resourcing</title>
+  <meta name="description" content="Explore career opportunities at Odravik Resourcing and submit your CV.">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .career-application {
+      max-width: 720px;
+      margin: 50px auto;
+      padding: 35px;
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+    }
+
+    .career-application h2 {
+      margin-bottom: 10px;
+    }
+
+    .career-application p {
+      margin-bottom: 25px;
+    }
+
+    .career-application label {
+      display: block;
+      margin: 18px 0 8px;
+      font-weight: 600;
+    }
+
+    .career-application input,
+    .career-application select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font: inherit;
+    }
+
+    .career-application button {
+      margin-top: 25px;
+      width: 100%;
+      cursor: pointer;
+      border: none;
+    }
+
+    #career-status {
+      margin-top: 18px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .career-application {
+        margin: 25px 15px;
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <img class="brand-logo" src="odravik-logo.webp" alt="Odravik Resourcing">
+  </a>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="recruitment.html">Recruitment</a>
+    <a href="market-research.html">Market Research</a>
+    <a href="careers.html">Careers</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-hero">
+    <p class="eyebrow">CAREERS AT ODRAVIK</p>
+    <h1>Build Your Next Chapter With Us</h1>
+    <p>
+      Explore opportunities to be part of Odravik Resourcing.
+      Submit your details and CV for consideration.
+    </p>
+  </section>
+
+  <section class="career-application">
+    <h2>Submit Your Application</h2>
+    <p>
+      This form is for individuals interested in working with Odravik
+      Resourcing itself. It is not a candidate registration form for
+      our clients' vacancies.
+    </p>
+
+    <form id="career-form"
+      action="https://script.google.com/macros/s/AKfycbzSGJT5ylatMuFK3dPpA3_i6fDhEULWF8_8_0rg4jEnPkhdSb3ZEkP4G_1-DrNH9iABSw/exec"
+      method="POST"
+      target="career-response-frame">
+
+      <input type="hidden" name="formType" value="career">
+      <input type="hidden" name="cvData" id="cvData">
+      <input type="hidden" name="fileName" id="fileName">
+      <input type="hidden" name="mimeType" id="mimeType">
+
+      <label for="applicant-name">Full Name *</label>
+      <input type="text" id="applicant-name" name="name" required>
+
+      <label for="applicant-email">Email Address *</label>
+      <input type="email" id="applicant-email" name="email" required>
+
+      <label for="applicant-phone">Phone Number *</label>
+      <input type="tel" id="applicant-phone" name="phone" required>
+
+      <label for="applicant-role">Role Interested In *</label>
+      <select id="applicant-role" name="role" required>
+        <option value="">Select a role</option>
+        <option value="Recruitment">Recruitment</option>
+        <option value="Business Development">Business Development</option>
+        <option value="Research Operations">Research Operations</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="applicant-cv">Upload CV (PDF or DOCX, max 2 MB) *</label>
+      <input
+        type="file"
+        id="applicant-cv"
+        accept=".pdf,.docx"
+        required
+      >
+
+      <button type="submit" class="button gold" id="career-submit">
+        Submit Application
+      </button>
+
+      <div id="career-status" role="status"></div>
+    </form>
+
+    <iframe
+      name="career-response-frame"
+      id="career-response-frame"
+      style="display:none">
+    </iframe>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>&copy; 2026 Odravik Resourcing. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
+<script>
+  const careerForm = document.getElementById("career-form");
+  const careerFile = document.getElementById("applicant-cv");
+  const careerStatus = document.getElementById("career-status");
+  const careerSubmit = document.getElementById("career-submit");
+  const careerFrame = document.getElementById("career-response-frame");
+
+  let careerSubmissionStarted = false;
+
+  careerForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const file = careerFile.files[0];
+
+    if (!file) {
+      careerStatus.textContent = "Please upload your CV.";
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      careerStatus.textContent = "Your CV must be 2 MB or smaller.";
+      return;
+    }
+
+    const fileName = file.name.toLowerCase();
+
+    if (!fileName.endsWith(".pdf") && !fileName.endsWith(".docx")) {
+      careerStatus.textContent = "Please upload a PDF or DOCX file.";
+      return;
+    }
+
+    careerSubmit.disabled = true;
+    careerSubmit.textContent = "Submitting...";
+    careerStatus.textContent = "Preparing your application...";
+
+    const reader = new FileReader();
+
+    reader.onload = function() {
+      const base64Data = reader.result.split(",")[1];
+
+      document.getElementById("cvData").value = base64Data;
+      document.getElementById("fileName").value = file.name;
+      document.getElementById("mimeType").value =
+        file.type || "application/octet-stream";
+
+      careerSubmissionStarted = true;
+      careerStatus.textContent = "Submitting your application...";
+
+      careerForm.submit();
+    };
+
+    reader.onerror = function() {
+      careerStatus.textContent = "Unable to read your CV. Please try again.";
+      careerSubmit.disabled = false;
+      careerSubmit.textContent = "Submit Application";
+    };
+
+    reader.readAsDataURL(file);
+  });
+
+  careerFrame.addEventListener("load", function() {
+    if (careerSubmissionStarted) {
+      careerStatus.textContent =
+        "Your application has been submitted. Please check your email for the acknowledgement.";
+
+      careerSubmit.textContent = "Application Submitted";
+      careerSubmissionStarted = false;
+    }
+  });
+</script>
+
+</body>
+</html>
