@@ -1,0 +1,7 @@
+worker.js
+wrangler.jsonc
+.assetsignore
+SETUP-CANDIDATE-PORTAL.md
+migrations/
+functions/
+_routes.json
