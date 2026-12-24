@@ -101,6 +101,10 @@ async function rateLimit(request, env, action, max, windowSeconds) {
   await env.DB.prepare(
     "INSERT INTO rate_limits (ip_hash, action, created_at) VALUES (?, ?, ?)"
   ).bind(ipHash, action, new Date().toISOString()).run();
+  // Keep the rate-limit table compact; hashes are retained only for one day.
+  await env.DB.prepare(
+    "DELETE FROM rate_limits WHERE created_at < ?"
+  ).bind(new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()).run();
   return true;
 }
 
