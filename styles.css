@@ -19,14 +19,21 @@
 .quote-cta{display:inline-flex;margin-top:18px;padding:12px 16px;background:var(--navy);color:#fff;border:1px solid var(--gold);font-size:11px;font-weight:700;letter-spacing:.4px;text-decoration:none}.quote-cta:hover{background:#203b58}.model-band{padding:64px 8%;background:var(--navy);color:white}.model-band h2{font-size:clamp(28px,3vw,40px);margin:0 0 18px}.model-band p{max-width:900px;color:#d0d9e2;line-height:1.85}.model-band em{color:var(--gold)}
 
 
-/* INDUSTRIES SECTION */
-.industries-section{background:#f1f1ec}
-.industries-section .section-head{margin-bottom:34px}
+
+
+/* DISTINCT SPECIALIZATION AND ADDITIONAL INDUSTRIES */
+.specialization-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;background:var(--navy);color:white;padding:38px 42px;border-left:4px solid var(--gold)}
+.specialization-copy h3{font-family:Manrope,sans-serif;font-size:clamp(24px,3vw,32px);line-height:1.25;margin:18px 0 12px;max-width:600px}
+.specialization-copy p{color:#c4ced8;font-size:13px;line-height:1.85;max-width:620px;margin:0}
+.specialization-roles{border-left:1px solid #52657a;padding-left:35px}
+.specialization-roles .role-label{font-size:10px;letter-spacing:1.8px;color:var(--gold);font-weight:700;margin:0 0 12px}
+.specialization-roles ul{padding-left:18px;margin:0;color:#d5dde5;font-size:12px;line-height:2.1}
+.other-industries-section{padding-top:55px;background:#f1f1ec}
+.other-industries-section .section-head{margin-bottom:32px}
 .industry-cards{align-items:stretch}
 .industry-card{min-height:0;padding:30px}
 .industry-card h3{font-size:21px;margin:25px 0 10px}
 .industry-card p{min-height:82px}
 .industry-card ul{margin-bottom:0}
-.industry-primary{border-top:3px solid var(--gold);background:#fff}
-.industry-primary .card-index{color:#9e8047}
 @media(max-width:900px){.industry-card p{min-height:0}}
+@media(max-width:700px){.specialization-panel{grid-template-columns:1fr;gap:24px;padding:28px 24px}.specialization-roles{border-left:0;border-top:1px solid #52657a;padding:20px 0 0}}
