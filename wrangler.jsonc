@@ -11,5 +11,18 @@
       "/admin",
       "/admin/*"
     ]
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "odravik-candidates",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "CANDIDATE_CVS",
+      "bucket_name": "odravik-candidate-cvs"
+    }
+  ]
 }
