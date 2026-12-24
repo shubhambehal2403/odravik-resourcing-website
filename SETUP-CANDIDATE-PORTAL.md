@@ -4,29 +4,29 @@ This repository uses a Cloudflare Worker with Static Assets. The candidate porta
 
 ## 1. Create the D1 database
 
-In Cloudflare Dashboard, create a D1 database named `odravik-candidates`.
+The Wrangler configuration declares a D1 resource named `odravik-candidates` with the Worker binding `DB`. Cloudflare's current Wrangler deployment flow can provision configured D1 resources when the Worker is deployed without a database ID. After the Worker deployment, check **Storage & databases → D1** and open `odravik-candidates`.
 
-Open the D1 database's SQL Console and run the complete SQL in:
+Open the database's SQL Console and run the complete SQL in:
 `migrations/0001_candidates.sql`
 
-This creates the candidate records table and rate-limit table.
+This creates the candidate records table and rate-limit table. If your GitHub deployment setup does not automatically provision the D1 resource, create it in the dashboard, then add it to the Worker's bindings with variable name `DB`.
 
 ## 2. Create the private R2 bucket
 
-Create an R2 bucket named `odravik-candidate-cvs`.
+The Wrangler configuration declares an R2 bucket named `odravik-candidate-cvs` with the Worker binding `CANDIDATE_CVS`. Cloudflare's current Wrangler deployment flow can provision the configured bucket when the Worker is deployed.
 
-Keep the bucket private. Do not enable public access, a public R2.dev URL, or a public custom domain. The Worker streams CV downloads only after an authenticated admin session is verified.
+Check **Storage & databases → R2** after deployment. Keep the bucket private. Do not enable public access, a public R2.dev URL, or a public custom domain. The Worker streams CV downloads only after an authenticated admin session is verified. If automatic provisioning is not available in the connected build, create the bucket manually and connect it to the Worker using the binding name `CANDIDATE_CVS`.
 
 ## 3. Bind both resources to the Worker
 
-Open **Workers & Pages → odravik-resourcing-website → Settings → Bindings** and add:
+The repository's `wrangler.jsonc` already declares both bindings:
 
-| Resource | Binding / variable name | Select |
+| Resource | Binding / variable name | Resource name |
 |---|---|---|
 | D1 database | `DB` | `odravik-candidates` |
 | R2 bucket | `CANDIDATE_CVS` | `odravik-candidate-cvs` |
 
-Save the bindings and redeploy the Worker. Bindings are available to the Worker through its `env` object.
+After deployment, open **Workers & Pages → odravik-resourcing-website → Bindings** and confirm both bindings exist. If they do not, add them there and redeploy. Cloudflare documents D1 Worker bindings in its [D1 remote development guide](https://developers.cloudflare.com/d1/best-practices/remote-development/).
 
 ## 4. Add Worker secrets
 
@@ -39,7 +39,7 @@ Generate and store both values in a password manager. Do not commit them to GitH
 
 ## 5. Deploy the Worker configuration
 
-The repository now includes `wrangler.jsonc`, which configures the Worker entry point and routes `/api/*` and `/admin/*` through Worker code while serving the existing website from Static Assets.
+The repository now includes `wrangler.jsonc`, which configures the Worker entry point, Static Assets, D1 and R2 bindings, and routes `/api/*` and `/admin/*` through Worker code while serving the existing website from Static Assets. Cloudflare's `run_worker_first` option is used so the API and protected admin routes reach the Worker before matching static files.
 
 If Cloudflare is connected to this GitHub repository, confirm its build/deploy settings use the repository root and deploy the Wrangler configuration (for example, `npx wrangler deploy`). Keep the asset directory set to the repository root. If the existing project is configured as a Pages project rather than a Worker, its deployment type must be changed to a Worker that supports Static Assets before these routes can run.
 
