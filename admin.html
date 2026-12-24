@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,7 +22,7 @@
 
     header {
       background: #14243b;
-      color: #fff;
+      color: white;
       padding: 20px 30px;
       display: flex;
       justify-content: space-between;
@@ -43,6 +44,11 @@
       font-weight: bold;
     }
 
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     .primary {
       background: #c8a96a;
       color: #14243b;
@@ -56,6 +62,12 @@
     .danger {
       background: #b42318;
       color: white;
+    }
+
+    .download-btn {
+      background: #14243b;
+      color: white;
+      margin-top: 8px;
     }
 
     main {
@@ -98,7 +110,7 @@
     }
 
     .stat {
-      background: #fff;
+      background: white;
       padding: 22px;
       border-radius: 8px;
     }
@@ -122,6 +134,25 @@
     #message {
       margin-top: 15px;
       color: #b42318;
+    }
+
+    .record {
+      border-bottom: 1px solid #ddd;
+      padding: 18px 0;
+    }
+
+    .record:last-child {
+      border-bottom: none;
+    }
+
+    .record p {
+      margin: 7px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .status-message {
+      margin-top: 10px;
+      font-size: 14px;
     }
 
     @media (max-width: 600px) {
@@ -149,6 +180,8 @@
 
 <main>
 
+  <!-- LOGIN -->
+
   <section id="loginPanel" class="panel">
     <h2>Admin Login</h2>
     <p>Sign in to manage careers and applications.</p>
@@ -165,6 +198,8 @@
 
     <p id="message"></p>
   </section>
+
+  <!-- DASHBOARD -->
 
   <section id="dashboard" class="hidden">
 
@@ -183,6 +218,7 @@
     <section class="panel">
       <h2>Job Management</h2>
       <p>Manage your published vacancies and job listings.</p>
+
       <button class="primary" id="manageJobsButton">
         Manage Jobs
       </button>
@@ -191,6 +227,7 @@
     <section class="panel">
       <h2>Applications</h2>
       <p>Review applications submitted through the Careers page.</p>
+
       <button class="secondary" id="viewApplicationsButton">
         View Applications
       </button>
@@ -211,8 +248,13 @@
 </main>
 
 <script>
-  const SUPABASE_URL = "https://ckylhkrfkiygvhhhuyfj.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_EpisfaLZIX582xWZB8Kzpw_q4She5JR";
+  const SUPABASE_URL =
+    "https://ckylhkrfkiygvhhhuyfj.supabase.co";
+
+  const SUPABASE_KEY =
+    "sb_publishable_EpisfaLZIX582xWZB8Kzpw_q4She5JR";
+
+  const CV_BUCKET = "candidate-cvs";
 
   const supabaseClient = window.supabase.createClient(
     SUPABASE_URL,
@@ -224,8 +266,19 @@
   const logoutButton = document.getElementById("logoutButton");
   const message = document.getElementById("message");
 
+  // LOGIN AND SESSION
+
   async function checkSession() {
-    const { data: { session } } = await supabaseClient.auth.getSession();
+    const {
+      data: { session },
+      error
+    } = await supabaseClient.auth.getSession();
+
+    if (error) {
+      showLogin();
+      message.textContent = error.message;
+      return;
+    }
 
     if (session) {
       showDashboard();
@@ -244,65 +297,74 @@
     loginPanel.classList.add("hidden");
     dashboard.classList.remove("hidden");
     logoutButton.classList.remove("hidden");
+
     loadDashboardStats();
   }
 
-  document.getElementById("loginForm").addEventListener("submit", async (event) => {
-    event.preventDefault();
+  document.getElementById("loginForm").addEventListener(
+    "submit",
+    async (event) => {
+      event.preventDefault();
 
-    message.textContent = "Signing in...";
+      message.textContent = "Signing in...";
 
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
 
-    const { error } = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
 
-    if (error) {
-      message.textContent = error.message;
-      return;
+      if (error) {
+        message.textContent = error.message;
+        return;
+      }
+
+      message.textContent = "";
+      showDashboard();
     }
-
-    message.textContent = "";
-    showDashboard();
-  });
+  );
 
   logoutButton.addEventListener("click", async () => {
     await supabaseClient.auth.signOut();
     showLogin();
   });
 
-  async function loadDashboardStats() {
-    const { count: jobsCount } = await supabaseClient
-      .from("jobs")
-      .select("*", { count: "exact", head: true })
-      .eq("published", true);
+  // DASHBOARD COUNTS
 
-    const { count: applicationsCount } = await supabaseClient
-      .from("applications")
-      .select("*", { count: "exact", head: true });
+  async function loadDashboardStats() {
+    const { count: jobsCount, error: jobsError } =
+      await supabaseClient
+        .from("jobs")
+        .select("*", { count: "exact", head: true })
+        .eq("published", true);
+
+    const { count: applicationsCount, error: applicationsError } =
+      await supabaseClient
+        .from("applications")
+        .select("*", { count: "exact", head: true });
 
     document.getElementById("publishedJobsCount").textContent =
-      jobsCount ?? 0;
+      jobsError ? "Error" : jobsCount ?? 0;
 
     document.getElementById("applicationsCount").textContent =
-      applicationsCount ?? 0;
+      applicationsError ? "Error" : applicationsCount ?? 0;
   }
 
-  document.getElementById("manageJobsButton").addEventListener("click", () => {
-    document.getElementById("jobsPanel").classList.toggle("hidden");
-    loadJobs();
-  });
+  // JOB MANAGEMENT
 
-  document.getElementById("viewApplicationsButton").addEventListener("click", () => {
-    document.getElementById("applicationsPanel").classList.toggle("hidden");
-    loadApplications();
-  });
+  document.getElementById("manageJobsButton").addEventListener(
+    "click",
+    () => {
+      document.getElementById("jobsPanel").classList.toggle("hidden");
+      loadJobs();
+    }
+  );
 
   async function loadJobs() {
     const container = document.getElementById("jobsList");
+
     container.textContent = "Loading jobs...";
 
     const { data, error } = await supabaseClient
@@ -311,7 +373,8 @@
       .order("created_at", { ascending: false });
 
     if (error) {
-      container.textContent = "Unable to load jobs: " + error.message;
+      container.textContent =
+        "Unable to load jobs: " + error.message;
       return;
     }
 
@@ -321,16 +384,28 @@
     }
 
     container.innerHTML = data.map(job => `
-      <div style="border-bottom:1px solid #ddd;padding:15px 0">
+      <div class="record">
         <strong>${escapeHTML(job.title)}</strong>
-        <p>${escapeHTML(job.location || "")}</p>
+        <p>Location: ${escapeHTML(job.location || "Not specified")}</p>
+        <p>Employment Type: ${escapeHTML(job.employment_type || "")}</p>
         <p>Status: ${job.published ? "Published" : "Unpublished"}</p>
       </div>
     `).join("");
   }
 
+  // APPLICATIONS
+
+  document.getElementById("viewApplicationsButton").addEventListener(
+    "click",
+    () => {
+      document.getElementById("applicationsPanel").classList.toggle("hidden");
+      loadApplications();
+    }
+  );
+
   async function loadApplications() {
     const container = document.getElementById("applicationsList");
+
     container.textContent = "Loading applications...";
 
     const { data, error } = await supabaseClient
@@ -339,7 +414,8 @@
       .order("created_at", { ascending: false });
 
     if (error) {
-      container.textContent = "Unable to load applications: " + error.message;
+      container.textContent =
+        "Unable to load applications: " + error.message;
       return;
     }
 
@@ -348,16 +424,103 @@
       return;
     }
 
-    container.innerHTML = data.map(application => `
-      <div style="border-bottom:1px solid #ddd;padding:15px 0">
-        <strong>${escapeHTML(application.applicant_name)}</strong>
-        <p>Email: ${escapeHTML(application.applicant_email)}</p>
-        <p>Phone: ${escapeHTML(application.applicant_phone || "")}</p>
-        <p>Position: ${escapeHTML(application.jobs?.title || "N/A")}</p>
-        <p>Status: ${escapeHTML(application.status || "New")}</p>
-      </div>
-    `).join("");
+    container.innerHTML = data.map(application => {
+      const cvPath = application.cv_file_path || "";
+
+      const cvButton = cvPath
+        ? `<button
+             class="download-btn"
+             data-cv-path="${escapeHTML(cvPath)}"
+           >
+             Download CV
+           </button>
+           <p class="status-message" aria-live="polite"></p>`
+        : `<p>CV: Not available</p>`;
+
+      return `
+        <div class="record">
+          <strong>${escapeHTML(application.applicant_name)}</strong>
+
+          <p>Email: ${escapeHTML(application.applicant_email)}</p>
+
+          <p>Phone: ${escapeHTML(application.applicant_phone || "Not provided")}</p>
+
+          <p>Position: ${escapeHTML(application.jobs?.title || "N/A")}</p>
+
+          <p>Status: ${escapeHTML(application.status || "New")}</p>
+
+          ${cvButton}
+        </div>
+      `;
+    }).join("");
   }
+
+  // SECURE TEMPORARY CV DOWNLOAD
+
+  document.getElementById("applicationsList").addEventListener(
+    "click",
+    async (event) => {
+      const button = event.target.closest(".download-btn");
+
+      if (!button) {
+        return;
+      }
+
+      const cvPath = button.dataset.cvPath;
+      const record = button.closest(".record");
+      const statusMessage = record.querySelector(".status-message");
+
+      if (!cvPath) {
+        statusMessage.textContent = "CV path is missing.";
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Preparing download...";
+      statusMessage.textContent = "";
+
+      try {
+        const { data, error } = await supabaseClient
+          .storage
+          .from(CV_BUCKET)
+          .createSignedUrl(cvPath, 60, {
+            download: true
+          });
+
+        if (error) {
+          throw error;
+        }
+
+        if (!data?.signedUrl) {
+          throw new Error("Could not generate the download link.");
+        }
+
+        const downloadLink = document.createElement("a");
+
+        downloadLink.href = data.signedUrl;
+        downloadLink.download = "";
+        downloadLink.rel = "noopener";
+        downloadLink.style.display = "none";
+
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        downloadLink.remove();
+
+        statusMessage.textContent =
+          "CV download initiated. The link expires after 60 seconds.";
+
+      } catch (error) {
+        statusMessage.textContent =
+          "CV download failed: " + error.message;
+
+      } finally {
+        button.disabled = false;
+        button.textContent = "Download CV";
+      }
+    }
+  );
+
+  // HTML ESCAPING
 
   function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, character => ({
@@ -368,6 +531,8 @@
       "'": "&#39;"
     })[character]);
   }
+
+  // AUTH STATE
 
   supabaseClient.auth.onAuthStateChange((_event, session) => {
     if (session) {
