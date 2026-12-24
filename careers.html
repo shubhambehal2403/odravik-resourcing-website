@@ -5,11 +5,59 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Careers | Odravik Resourcing</title>
-  <meta name="description" content="Explore career opportunities at Odravik Resourcing and submit your CV.">
+  <meta name="description" content="Explore career opportunities at Odravik Resourcing and apply for open positions.">
 
   <link rel="stylesheet" href="styles.css">
 
   <style>
+    .jobs-section {
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 0 20px;
+    }
+
+    .jobs-section h2 {
+      margin-bottom: 25px;
+    }
+
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .job-card {
+      padding: 25px;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .job-card h3 {
+      margin: 0 0 12px;
+    }
+
+    .job-meta {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 15px;
+      line-height: 1.8;
+    }
+
+    .job-description {
+      margin-bottom: 20px;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    .job-card button {
+      margin-top: auto;
+      cursor: pointer;
+      border: none;
+    }
+
     .career-application {
       max-width: 720px;
       margin: 50px auto;
@@ -34,13 +82,19 @@
     }
 
     .career-application input,
-    .career-application select {
+    .career-application select,
+    .career-application textarea {
       width: 100%;
       padding: 12px;
       border: 1px solid #cccccc;
       border-radius: 6px;
       box-sizing: border-box;
       font: inherit;
+    }
+
+    .career-application textarea {
+      min-height: 120px;
+      resize: vertical;
     }
 
     .career-application button {
@@ -53,6 +107,7 @@
     #career-status {
       margin-top: 18px;
       font-weight: 600;
+      overflow-wrap: anywhere;
     }
 
     @media (max-width: 600px) {
@@ -87,66 +142,63 @@
     <h1>Build Your Next Chapter With Us</h1>
     <p>
       Explore opportunities to be part of Odravik Resourcing.
-      Submit your details and CV for consideration.
+      Find an open position and submit your application.
     </p>
   </section>
 
-  <section class="career-application">
-    <h2>Submit Your Application</h2>
+  <section class="jobs-section">
+    <h2>Current Opportunities</h2>
+    <div id="jobs-list" class="jobs-grid">
+      <p>Loading available opportunities...</p>
+    </div>
+  </section>
+
+  <section class="career-application" id="application-section">
+    <h2>Apply for a Position</h2>
     <p>
-      This form is for individuals interested in working with Odravik
-      Resourcing itself. It is not a candidate registration form for
-      our clients' vacancies.
+      Complete the form below and upload your CV.
+      Your application will be securely submitted to Odravik Resourcing.
     </p>
 
-    <form id="career-form"
-      action="https://script.google.com/macros/s/AKfycbzSGJT5ylatMuFK3dPpA3_i6fDhEULWF8_8_0rg4jEnPkhdSb3ZEkP4G_1-DrNH9iABSw/exec"
-      method="POST"
-      target="career-response-frame">
-
-      <input type="hidden" name="formType" value="career">
-      <input type="hidden" name="cvData" id="cvData">
-      <input type="hidden" name="fileName" id="fileName">
-      <input type="hidden" name="mimeType" id="mimeType">
-
-      <label for="applicant-name">Full Name *</label>
-      <input type="text" id="applicant-name" name="name" required>
-
-      <label for="applicant-email">Email Address *</label>
-      <input type="email" id="applicant-email" name="email" required>
-
-      <label for="applicant-phone">Phone Number *</label>
-      <input type="tel" id="applicant-phone" name="phone" required>
-
-      <label for="applicant-role">Role Interested In *</label>
-      <select id="applicant-role" name="role" required>
-        <option value="">Select a role</option>
-        <option value="Recruitment">Recruitment</option>
-        <option value="Business Development">Business Development</option>
-        <option value="Research Operations">Research Operations</option>
-        <option value="Other">Other</option>
+    <form id="career-form">
+      <label for="applicant-role">Position Applying For *</label>
+      <select id="applicant-role" required>
+        <option value="">Select a position</option>
       </select>
 
-      <label for="applicant-cv">Upload CV (PDF or DOCX, max 2 MB) *</label>
+      <label for="applicant-name">Full Name *</label>
+      <input type="text" id="applicant-name" required maxlength="150">
+
+      <label for="applicant-email">Email Address *</label>
+      <input type="email" id="applicant-email" required maxlength="255">
+
+      <label for="applicant-phone">Phone Number *</label>
+      <input type="tel" id="applicant-phone" required maxlength="30">
+
+      <label for="applicant-cv">Upload CV (PDF or DOCX, max 5 MB) *</label>
       <input
         type="file"
         id="applicant-cv"
-        accept=".pdf,.docx"
+        accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
         required
       >
+
+      <label for="applicant-cover-letter">Cover Letter (Optional)</label>
+      <textarea id="applicant-cover-letter" maxlength="5000"
+        placeholder="Tell us briefly why you are interested in this position."></textarea>
+
+      <label>
+        <input type="checkbox" id="applicant-consent" required
+          style="width:auto; margin-right:8px;">
+        I consent to Odravik Resourcing processing my information for recruitment purposes. *
+      </label>
 
       <button type="submit" class="button gold" id="career-submit">
         Submit Application
       </button>
 
-      <div id="career-status" role="status"></div>
+      <div id="career-status" role="status" aria-live="polite"></div>
     </form>
-
-    <iframe
-      name="career-response-frame"
-      id="career-response-frame"
-      style="display:none">
-    </iframe>
   </section>
 </main>
 
@@ -156,27 +208,133 @@
 
 <script src="script.js"></script>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+  const SUPABASE_URL = "https://ckylhkrfkiygvhhhuyfj.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_EpisfaLZIX582xWZB8Kzpw_q4She5JR";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  const jobsList = document.getElementById("jobs-list");
+  const roleSelect = document.getElementById("applicant-role");
   const careerForm = document.getElementById("career-form");
   const careerFile = document.getElementById("applicant-cv");
   const careerStatus = document.getElementById("career-status");
   const careerSubmit = document.getElementById("career-submit");
-  const careerFrame = document.getElementById("career-response-frame");
 
-  let careerSubmissionStarted = false;
+  function escapeHTML(value) {
+    return String(value || "").replace(/[&<>"']/g, function(char) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char];
+    });
+  }
 
-  careerForm.addEventListener("submit", function(event) {
-    event.preventDefault();
+  function formatText(value) {
+    return escapeHTML(value).replace(/\n/g, "<br>");
+  }
 
-    const file = careerFile.files[0];
+  async function loadJobs() {
+    const { data: jobs, error } = await supabaseClient
+      .from("jobs")
+      .select("id,title,employment_type,location,department,experience_required,salary,description,responsibilities,qualifications")
+      .eq("published", true)
+      .order("created_at", { ascending: false });
 
-    if (!file) {
-      careerStatus.textContent = "Please upload your CV.";
+    if (error) {
+      jobsList.innerHTML =
+        "<p>Unable to load opportunities at the moment. Please try again later.</p>";
+      console.error("Jobs loading error:", error);
       return;
     }
 
-    if (file.size > 2 * 1024 * 1024) {
-      careerStatus.textContent = "Your CV must be 2 MB or smaller.";
+    if (!jobs || jobs.length === 0) {
+      jobsList.innerHTML =
+        "<p>There are currently no open positions. Please check back soon.</p>";
+      return;
+    }
+
+    roleSelect.innerHTML = '<option value="">Select a position</option>';
+
+    jobs.forEach(function(job) {
+      const option = document.createElement("option");
+      option.value = job.id;
+      option.textContent = job.title;
+      roleSelect.appendChild(option);
+    });
+
+    jobsList.innerHTML = jobs.map(function(job) {
+      return `
+        <article class="job-card">
+          <h3>${escapeHTML(job.title)}</h3>
+
+          <div class="job-meta">
+            ${job.department ? "Department: " + escapeHTML(job.department) + "<br>" : ""}
+            ${job.location ? "Location: " + escapeHTML(job.location) + "<br>" : ""}
+            ${job.employment_type ? "Employment: " + escapeHTML(job.employment_type) + "<br>" : ""}
+            ${job.experience_required ? "Experience: " + escapeHTML(job.experience_required) + "<br>" : ""}
+            ${job.salary ? "Compensation: " + escapeHTML(job.salary) : ""}
+          </div>
+
+          ${job.description ? `
+            <div class="job-description">
+              ${formatText(job.description)}
+            </div>` : ""}
+
+          ${job.responsibilities ? `
+            <div class="job-description">
+              <strong>Responsibilities</strong><br>
+              ${formatText(job.responsibilities)}
+            </div>` : ""}
+
+          ${job.qualifications ? `
+            <div class="job-description">
+              <strong>Qualifications</strong><br>
+              ${formatText(job.qualifications)}
+            </div>` : ""}
+
+          <button type="button" class="button gold"
+            onclick="selectJob('${escapeHTML(job.id)}')">
+            Apply for this Position
+          </button>
+        </article>
+      `;
+    }).join("");
+  }
+
+  function selectJob(jobId) {
+    roleSelect.value = jobId;
+    document.getElementById("application-section").scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+
+  careerForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const jobId = roleSelect.value;
+    const applicantName = document.getElementById("applicant-name").value.trim();
+    const applicantEmail = document.getElementById("applicant-email").value.trim();
+    const applicantPhone = document.getElementById("applicant-phone").value.trim();
+    const coverLetter = document.getElementById("applicant-cover-letter").value.trim();
+    const consent = document.getElementById("applicant-consent").checked;
+    const file = careerFile.files[0];
+
+    if (!jobId || !applicantName || !applicantEmail || !applicantPhone || !file || !consent) {
+      careerStatus.textContent = "Please complete all required fields.";
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      careerStatus.textContent = "Your CV must be 5 MB or smaller.";
       return;
     }
 
@@ -189,43 +347,60 @@
 
     careerSubmit.disabled = true;
     careerSubmit.textContent = "Submitting...";
-    careerStatus.textContent = "Preparing your application...";
+    careerStatus.textContent = "Uploading your CV and submitting your application...";
 
-    const reader = new FileReader();
+    let uploadedPath = null;
 
-    reader.onload = function() {
-      const base64Data = reader.result.split(",")[1];
+    try {
+      const safeFileName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+      const uniquePath = crypto.randomUUID() + "/" + safeFileName;
 
-      document.getElementById("cvData").value = base64Data;
-      document.getElementById("fileName").value = file.name;
-      document.getElementById("mimeType").value =
-        file.type || "application/octet-stream";
+      const { data: uploadData, error: uploadError } = await supabaseClient
+        .storage
+        .from("candidate-cvs")
+        .upload(uniquePath, file, {
+          contentType: file.type,
+          upsert: false
+        });
 
-      careerSubmissionStarted = true;
-      careerStatus.textContent = "Submitting your application...";
+      if (uploadError) {
+        throw new Error("CV upload failed: " + uploadError.message);
+      }
 
-      careerForm.submit();
-    };
+      uploadedPath = uploadData.path;
 
-    reader.onerror = function() {
-      careerStatus.textContent = "Unable to read your CV. Please try again.";
+      const { error: applicationError } = await supabaseClient
+        .from("applications")
+        .insert({
+          job_id: jobId,
+          applicant_name: applicantName,
+          applicant_email: applicantEmail,
+          applicant_phone: applicantPhone,
+          cv_file_path: uploadedPath,
+          cover_letter: coverLetter || null
+        });
+
+      if (applicationError) {
+        throw new Error("Application submission failed: " + applicationError.message);
+      }
+
+      careerStatus.textContent =
+        "Your application has been submitted successfully. Thank you for your interest in Odravik Resourcing.";
+
+      careerForm.reset();
+      careerSubmit.textContent = "Application Submitted";
+
+    } catch (error) {
+      console.error("Application error:", error);
+      careerStatus.textContent =
+        error.message || "Unable to submit your application. Please try again.";
+
       careerSubmit.disabled = false;
       careerSubmit.textContent = "Submit Application";
-    };
-
-    reader.readAsDataURL(file);
+    }
   });
 
-window.addEventListener("message", function(event) {
-  if (event.data === "CAREER_SUCCESS") {
-    careerStatus.textContent =
-      "Your application has been submitted successfully. Please check your email for the acknowledgement.";
-
-    careerSubmit.textContent = "Application Submitted";
-    careerSubmit.disabled = true;
-    careerSubmissionStarted = false;
-  }
-});
+  loadJobs();
 </script>
 
 </body>
