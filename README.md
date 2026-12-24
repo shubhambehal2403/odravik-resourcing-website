@@ -1,20 +1,34 @@
-# Odravik Resourcing website (static Cloudflare Pages package)
+# Odravik Resourcing website
 
-## Files
-- `index.html` — home
-- `about.html` — about Odravik
-- `recruitment.html` — recruitment service details
-- `market-research.html` — secondary research services
-- `network.html` — independent recruiter/researcher network registration
-- `careers.html` — internal Odravik career page
-- `contact.html` — business contact form
-- `styles.css`, `script.js`, `odravik-logo.webp` — styling, client behavior, brand logo
+Static website and Cloudflare Worker backend for Odravik Resourcing.
 
-## Current form behavior
-Contact and partner-network forms prepare an email in the visitor's mail application to `shubham.behal@odravikresourcing.com`; the visitor must review and send it. This is a simple no-cost front-end behavior, not a database-backed form, secure CV upload, admin dashboard, or automated acknowledgement. Careers applications currently direct applicants to `careers@odravikresourcing.com` to send their CV by email.
+## Main files
 
-## Deploy
-Upload these website files to the connected GitHub repository root. Cloudflare Pages/Workers deployment should rebuild from the linked repository. Check the deployment configuration uses the correct build output directory (root for this plain HTML package).
+- `index.html` — homepage
+- `recruitment.html` — recruitment services
+- `job-seekers.html` — candidate profile and CV submission
+- `admin-login.html` and `admin/index.html` — private candidate management area
+- `worker.js` — API routes, session handling, D1 and R2 access
+- `wrangler.jsonc` — Cloudflare Worker Static Assets configuration
+- `styles.css`, `script.js`, `odravik-logo.webp` — website assets
+- `migrations/0001_candidates.sql` — D1 database schema
 
-## Next backend step
-For genuine form submissions, protected CV storage, admin access, and automated acknowledgements, configure Cloudflare Pages Functions with D1/R2 and authentication (or another supported form backend). Do not claim these features are live until configured and tested.
+## Candidate portal
+
+The Job Seekers form posts candidate details and a PDF CV (up to 5 MB) to `/api/candidates`. The Worker stores candidate records in D1 and CV files in the private R2 bucket. The admin area at `/admin/` requires a signed eight-hour session and supports candidate review, status changes, private CV downloads and deletion.
+
+## Required Cloudflare configuration
+
+Create a D1 database and a private R2 bucket, then add these bindings to the Worker:
+
+- D1 binding: `DB`
+- R2 binding: `CANDIDATE_CVS`
+
+Add these encrypted Worker secrets:
+
+- `ADMIN_PASSWORD`
+- `SESSION_SECRET`
+
+Run `migrations/0001_candidates.sql` in the D1 SQL Console, then redeploy the Worker. The detailed steps and test checklist are in [SETUP-CANDIDATE-PORTAL.md](SETUP-CANDIDATE-PORTAL.md).
+
+Candidate registration will return a configuration error until the bindings are present. Do not tell candidates the portal is accepting CVs until an end-to-end test has passed.
