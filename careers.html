@@ -216,15 +216,16 @@
     reader.readAsDataURL(file);
   });
 
-  careerFrame.addEventListener("load", function() {
-    if (careerSubmissionStarted) {
-      careerStatus.textContent =
-        "Your application has been submitted. Please check your email for the acknowledgement.";
+window.addEventListener("message", function(event) {
+  if (event.data === "CAREER_SUCCESS") {
+    careerStatus.textContent =
+      "Your application has been submitted successfully. Please check your email for the acknowledgement.";
 
-      careerSubmit.textContent = "Application Submitted";
-      careerSubmissionStarted = false;
-    }
-  });
+    careerSubmit.textContent = "Application Submitted";
+    careerSubmit.disabled = true;
+    careerSubmissionStarted = false;
+  }
+});
 </script>
 
 </body>
