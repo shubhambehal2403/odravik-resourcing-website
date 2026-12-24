@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Share your professional profile with Odravik Resourcing for consideration for relevant career opportunities.">
 <title>Job Seekers | Share Your Profile | Odravik Resourcing</title>
-<link rel="stylesheet" href="styles.css?v=20261224-jobseekers-final">
+<link rel="stylesheet" href="styles.css?v=20261224-private-cv">
 </head>
 <body>
 
@@ -48,7 +48,7 @@
 <p>Share your details and preferred role so we can understand the kind of opportunity you are looking for.</p>
 <div class="job-seeker-note">
 <strong>What happens next?</strong>
-<p>Your profile email will be prepared for you to review and send. Odravik Resourcing may contact you if a relevant opportunity aligns with your background.</p>
+<p>Your profile and PDF CV will be submitted to Odravik Resourcing for recruitment review. You may be contacted when a relevant opportunity aligns with your background.</p>
 </div>
 </div>
 
@@ -103,19 +103,28 @@
 <label>LinkedIn profile (optional)
 <input type="url" name="linkedin" placeholder="https://linkedin.com/in/your-profile">
 </label>
-<label>CV / portfolio link (optional)
-<input type="url" name="cv_link" placeholder="Link to your CV or portfolio">
+<label>Upload CV (PDF, maximum 5 MB) *
+<input type="file" name="cv" accept=".pdf,application/pdf" required>
+<span class="field-help">PDF files only. Maximum file size: 5 MB.</span>
 </label>
 </div>
+<label>Portfolio / work sample link (optional)
+<input type="url" name="portfolio_url" placeholder="https://your-portfolio.example">
+</label>
 <label>Brief professional summary (optional)
 <textarea name="summary" rows="4" maxlength="1500" placeholder="Briefly describe your skills, experience and career preferences."></textarea>
 </label>
 <label class="consent-label">
 <input type="checkbox" name="consent" required>
-<span>I consent to Odravik Resourcing using the information provided to assess my profile and contact me about relevant career opportunities. *</span>
+<span>I consent to Odravik Resourcing storing and using my profile and CV to assess my suitability and contact me about relevant career opportunities. *</span>
 </label>
-<button class="button gold" type="submit">Prepare Job Seeker Email</button>
-<p class="fine-print job-seeker-disclaimer">This form opens an email draft addressed to Odravik Resourcing. It does not upload or store your CV. Please attach your CV to the email before sending, or provide a CV link that the recipient can access.</p>
+<div class="hp-field" aria-hidden="true">
+<label>Leave this field empty
+<input type="text" name="website" tabindex="-1" autocomplete="off">
+</label>
+</div>
+<button class="button gold" type="submit">Submit Profile & CV</button>
+<p class="fine-print job-seeker-disclaimer">Your profile and CV are stored for recruitment review. Access is restricted to authorised Odravik Resourcing personnel. You can request removal of your profile by contacting us.</p>
 <p class="job-seeker-status" id="job-seeker-status" aria-live="polite"></p>
 </form>
 </div>
@@ -145,6 +154,6 @@
 <span>India · Supporting domestic and international engagements</span>
 </div>
 </footer>
-<script src="script.js?v=20261224-jobseekers-final"></script>
+<script src="script.js?v=20261224-private-cv"></script>
 </body>
 </html>
