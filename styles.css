@@ -54,3 +54,29 @@
  .nav-dropdown-menu{display:block;position:static;min-width:0;padding:0 0 7px 14px;border:0;border-left:1px solid var(--line);box-shadow:none;background:transparent}
  .nav-dropdown-menu a{padding:9px 10px;white-space:normal}
 }
+
+
+/* JOB SEEKERS PAGE AND FOOTER COLUMNS */
+.footer{grid-template-columns:1.25fr .8fr 1fr;column-gap:45px;row-gap:28px;align-items:start}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:5px}
+.footer-column h4{margin:0 0 5px;color:var(--gold-light);font-family:Manrope,sans-serif;font-size:12px;letter-spacing:.5px}
+.footer-column a{font-size:11px;color:#b9c3ce}
+.footer-column a:hover{color:var(--gold)}
+.footer-column p{font-size:10px;line-height:1.6;color:#8190a0;margin:3px 0 0;max-width:230px}
+.job-seeker-section{background:#f1f1ec}
+.job-seeker-layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:.78fr 1.22fr;gap:7%;align-items:start}
+.job-seeker-intro h2{font-family:Manrope,sans-serif;font-size:clamp(30px,3.3vw,42px);line-height:1.2;letter-spacing:-1.2px;margin:0 0 18px}
+.job-seeker-intro h2 em{font-family:var(--serif);font-weight:400;color:#9e8047}
+.job-seeker-intro>p:not(.eyebrow){font-size:13px;line-height:1.85;color:var(--muted);margin:0 0 16px}
+.job-seeker-note{margin-top:28px;padding:20px 22px;background:#fff;border-left:3px solid var(--gold)}
+.job-seeker-note strong{font-family:Manrope,sans-serif;font-size:13px;color:var(--navy)}
+.job-seeker-note p{font-size:12px;line-height:1.75;color:var(--muted);margin:8px 0 0}
+.job-seeker-form{max-width:none;gap:15px}
+.job-seeker-form .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.job-seeker-form label{min-width:0}
+.job-seeker-form .consent-label{display:flex;align-items:flex-start;gap:10px;font-size:11px;line-height:1.6;font-weight:500}
+.job-seeker-form .consent-label input{width:auto;margin:3px 0 0;flex:0 0 auto}
+.job-seeker-disclaimer{line-height:1.65;margin:0}
+.job-seeker-status{font-size:11px;color:var(--navy);margin:0}
+@media(max-width:900px){.job-seeker-layout{grid-template-columns:1fr;gap:35px}}
+@media(max-width:700px){.footer{grid-template-columns:1fr}.job-seeker-form .form-row{grid-template-columns:1fr}}
