@@ -87,3 +87,10 @@
 .job-seeker-form .field-help{font-size:10px;font-weight:400;color:var(--muted);line-height:1.5}
 .hp-field{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
 .job-seeker-form button:disabled{opacity:.65;cursor:wait}
+
+
+/* ZOHO CREATOR JOB SEEKER FORM EMBED */
+.zoho-job-seeker-embed{width:100%;min-width:0;background:#fff;border:1px solid var(--line);overflow:hidden}
+.zoho-job-seeker-embed iframe{display:block;width:100%;height:1250px;border:0;background:#fff}
+@media(max-width:900px){.zoho-job-seeker-embed iframe{height:1450px}}
+@media(max-width:700px){.zoho-job-seeker-embed iframe{height:1650px}}
