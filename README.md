@@ -1,34 +1,23 @@
 # Odravik Resourcing website
 
-Static website and Cloudflare Worker backend for Odravik Resourcing.
+Static website for Odravik Resourcing, with Zoho Creator handling public Job Seeker and Researcher Network submissions.
 
 ## Main files
 
 - `index.html` — homepage
+- `about.html` — about Odravik Resourcing
 - `recruitment.html` — recruitment services
-- `job-seekers.html` — candidate profile and CV submission
-- `admin-login.html` and `admin/index.html` — private candidate management area
-- `worker.js` — API routes, session handling, D1 and R2 access
-- `wrangler.jsonc` — Cloudflare Worker Static Assets configuration
-- `styles.css`, `script.js`, `odravik-logo.webp` — website assets
-- `migrations/0001_candidates.sql` — D1 database schema
+- `market-research.html` — market research services
+- `job-seekers.html` — embeds the public Zoho Creator Job Seeker Registration form
+- `network.html` — Researcher Network registration
+- `careers.html` — internal Odravik careers page
+- `contact.html` — business contact form
+- `styles.css`, `script.js`, `odravik-logo.webp` — website styling, browser behavior and logo
 
-## Candidate portal
+## Candidate registration
 
-The Job Seekers form posts candidate details and a PDF CV (up to 5 MB) to `/api/candidates`. The Worker stores candidate records in D1 and CV files in the private R2 bucket. The admin area at `/admin/` requires a signed eight-hour session and supports candidate review, status changes, private CV downloads and deletion.
+The Job Seekers page embeds the published Zoho Creator form. Candidate records and uploaded CVs are handled by the Zoho Creator application. Keep the Job Seeker Registration Report private; publish only the registration form.
 
-## Required Cloudflare configuration
+## Deployment
 
-Create a D1 database and a private R2 bucket, then add these bindings to the Worker:
-
-- D1 binding: `DB`
-- R2 binding: `CANDIDATE_CVS`
-
-Add these encrypted Worker secrets:
-
-- `ADMIN_PASSWORD`
-- `SESSION_SECRET`
-
-Run `migrations/0001_candidates.sql` in the D1 SQL Console, then redeploy the Worker. The detailed steps and test checklist are in [SETUP-CANDIDATE-PORTAL.md](SETUP-CANDIDATE-PORTAL.md).
-
-Candidate registration will return a configuration error until the bindings are present. Do not tell candidates the portal is accepting CVs until an end-to-end test has passed.
+The website is a static HTML/CSS/JavaScript package. Keep the repository root as the static asset/build output directory in the connected Cloudflare deployment.
