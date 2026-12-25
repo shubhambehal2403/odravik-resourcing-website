@@ -54,3 +54,21 @@ Before announcing the site:
 3. Submit one Contact enquiry and confirm that it reaches Odravik's business inbox.
 4. Publish a test Careers vacancy, submit a test application, verify the application record, verify the CV remains private, test administrator download, and confirm the email function works.
 5. Verify the Cloudflare deployment is successful and that the production hostname/custom domain points to this Worker.
+
+
+## Careers email notifications (Google Apps Script)
+
+The source for the Careers email notification handler is in `careers-email-apps-script.gs`.
+
+To enable it:
+
+1. Open [Google Apps Script](https://script.google.com/) while signed in to the Odravik Google Workspace account.
+2. Create a new project named `Odravik Careers Email Notifications`.
+3. Replace the default editor content with the full contents of `careers-email-apps-script.gs`.
+4. Save, then choose **Deploy → New deployment → Web app**.
+5. Set **Execute as: Me** and **Who has access: Anyone**. Deploy and approve the requested MailApp permissions.
+6. Copy the Web app URL ending in `/exec`. This URL is needed to connect the notification handler to `careers.html`.
+
+The handler sends an admin application alert to `shubham.behal@odravikresourcing.com` and an acknowledgement to the applicant. It does not receive CV files or create public CV links; CVs remain in the private Supabase bucket and are reviewed through the Careers Admin Dashboard.
+
+The web app endpoint is public so the Careers page can call it. The script validates input, ignores a hidden honeypot field, and limits notification emails per candidate email address. It does not authenticate a request against the Supabase application record; do not send sensitive secrets or CV file contents to this endpoint. If stronger anti-abuse protection is required, add a CAPTCHA/token verification service before public launch.
