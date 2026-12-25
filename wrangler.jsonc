@@ -15,8 +15,9 @@
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "odravik-candidates",
-      "migrations_dir": "migrations"
+      "database_name": "odravik-candidate-db-01",
+      "migrations_dir": "migrations",
+      "database_id": "744cfc30-1659-4ed2-bcdb-fe2161cf6cb9"
     }
   ],
   "r2_buckets": [
