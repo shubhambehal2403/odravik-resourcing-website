@@ -112,3 +112,13 @@
 .network-registration-card>p:not(.eyebrow):not(.fine-print){font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 22px}
 .network-registration-card .fine-print{margin-top:14px}
 .network-register-button{margin-top:2px}
+
+
+/* Homepage launch update: larger transparent brand logo */
+.site-header{height:112px}
+.brand-logo{width:148px;height:108px;background:transparent;object-fit:contain}
+@media(max-width:760px){
+  .site-header{height:90px}
+  .nav{top:90px}
+  .brand-logo{width:110px;height:82px}
+}
