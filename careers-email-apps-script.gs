@@ -36,7 +36,6 @@ function doPost(e) {
     const applicantEmail = cleanEmail(data.applicant_email);
     const applicantPhone = cleanText(data.applicant_phone, 30);
     const jobTitle = cleanText(data.job_title, 180);
-    const applicationId = cleanText(data.application_id, 100);
 
     if (!applicantName || !applicantEmail || !applicantPhone || !jobTitle) {
       return jsonResponse({
