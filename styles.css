@@ -94,3 +94,13 @@
 .zoho-job-seeker-embed iframe{display:block;width:100%;height:1250px;border:0;background:#fff}
 @media(max-width:900px){.zoho-job-seeker-embed iframe{height:1450px}}
 @media(max-width:700px){.zoho-job-seeker-embed iframe{height:1650px}}
+
+
+/* JOB SEEKER EMBED — single-column layout without nested scrolling */
+.job-seeker-layout{grid-template-columns:minmax(0,1fr);gap:34px}
+.job-seeker-intro{max-width:900px;width:100%}
+.job-seeker-note{max-width:760px;margin-top:20px}
+.zoho-job-seeker-embed{width:100%;max-width:100%;overflow:visible;border:1px solid var(--line);background:#fff}
+.zoho-job-seeker-embed iframe{display:block;width:100%;height:2800px;border:0;background:#fff;overflow:hidden}
+@media(max-width:900px){.zoho-job-seeker-embed iframe{height:2950px}}
+@media(max-width:700px){.zoho-job-seeker-embed iframe{height:3150px}}
