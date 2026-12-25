@@ -7,7 +7,7 @@
   <title>Careers | Odravik Resourcing</title>
   <meta name="description" content="Explore career opportunities at Odravik Resourcing and apply for open positions.">
 
-  <link rel="stylesheet" href="styles.css?v=20261225-careers-card-v2">
+  <link rel="stylesheet" href="styles.css?v=20261225-careers-email-gas">
 
   <style>
     .jobs-section {
@@ -389,7 +389,7 @@
 </div>
 </footer>
 
-<script src="script.js?v=20261225-careers-card-v2"></script>
+<script src="script.js?v=20261225-careers-email-gas"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -585,28 +585,41 @@
       }
       applicationSaved = true;
 
-      // Trigger the email notification and candidate acknowledgement.
+      // Request Careers email notifications through the Google Apps Script Web App.
+      // The CV remains in the private Supabase bucket and is not sent to this endpoint.
       const selectedJobTitle =
         roleSelect.options[roleSelect.selectedIndex]?.text || "Open Position";
 
-      const { error: emailError } = await supabaseClient.functions.invoke(
-        "send-application-email",
-        {
-          body: {
-            applicant_name: applicantName,
-            applicant_email: applicantEmail,
-            job_title: selectedJobTitle
-          }
-        }
-      );
+      const careersEmailEndpoint =
+        "https://script.google.com/macros/s/AKfycby08NNNQgCyANQlZ7MtbE7cBtDWVJ0XBTTX2tj5AVpxmbds_hpiYUeKz0aMByoe3J5q/exec";
 
-      if (emailError) {
-        console.error("Email notification error:", emailError);
+      let emailRequestSent = false;
+
+      try {
+        const notificationData = new URLSearchParams({
+          applicant_name: applicantName,
+          applicant_email: applicantEmail,
+          applicant_phone: applicantPhone,
+          job_title: selectedJobTitle,
+          website: ""
+        });
+
+        // no-cors is used because Apps Script ContentService does not expose
+        // cross-origin JSON responses to this static website.
+        await fetch(careersEmailEndpoint, {
+          method: "POST",
+          mode: "no-cors",
+          body: notificationData
+        });
+
+        emailRequestSent = true;
+      } catch (emailError) {
+        console.error("Careers email request failed:", emailError);
       }
 
-      careerStatus.textContent = emailError
-        ? "Your application has been submitted successfully. Email notification could not be sent."
-        : "Your application has been submitted successfully. Thank you for your interest in Odravik Resourcing.";
+      careerStatus.textContent = emailRequestSent
+        ? "Your application has been submitted successfully. An email acknowledgement should arrive shortly. Please check your inbox and spam folder."
+        : "Your application has been saved successfully, but we could not send the email notification request. Please contact careers@odravikresourcing.com if you need confirmation.";
 
       careerForm.reset();
       careerSubmit.textContent = "Application Submitted";
