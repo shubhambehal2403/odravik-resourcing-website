@@ -7,7 +7,7 @@
   <title>Careers | Odravik Resourcing</title>
   <meta name="description" content="Explore career opportunities at Odravik Resourcing and apply for open positions.">
 
-  <link rel="stylesheet" href="styles.css?v=20261224-jobseekers-final">
+  <link rel="stylesheet" href="styles.css?v=20261225-launch-final">
 
   <style>
     .jobs-section {
@@ -140,6 +140,7 @@
 </div>
 <a href="job-seekers.html">Job Seekers</a>
     <a href="market-research.html">Market Research</a>
+    <a href="https://creatorapp.zohopublic.in/shubham.behal2403/odravik-researcher-network/form-perma/Researcher_Applications/Fba7EvwW60es0NYZY9OQGPE85XmUnP3zOS4Ff7Y9mS9evnB2sRMS2eOE69TsrmfBz9nghVRb0nJwtsDGTreSqWPP5uONHVQP6emb" target="_blank" rel="noopener noreferrer">Researcher Network</a>
     <a href="careers.html">Careers</a>
     <a href="contact.html">Contact</a>
   </nav>
@@ -242,7 +243,7 @@
 </div>
 </footer>
 
-<script src="script.js?v=20261224-jobseekers-final"></script>
+<script src="script.js?v=20261225-launch-final"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -389,6 +390,7 @@
     careerStatus.textContent = "Uploading your CV and submitting your application...";
 
     let uploadedPath = null;
+    let applicationSaved = false;
 
     try {
       const safeFileName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
@@ -422,6 +424,7 @@
       if (applicationError) {
         throw new Error("Application submission failed: " + applicationError.message);
       }
+      applicationSaved = true;
 
       // Trigger the email notification and candidate acknowledgement.
       const selectedJobTitle =
@@ -451,6 +454,18 @@
 
     } catch (error) {
       console.error("Application error:", error);
+
+      // Remove the uploaded CV if the application record was not saved.
+      if (uploadedPath && !applicationSaved) {
+        const { error: cleanupError } = await supabaseClient
+          .storage
+          .from("candidate-cvs")
+          .remove([uploadedPath]);
+        if (cleanupError) {
+          console.error("Orphaned CV cleanup failed:", cleanupError);
+        }
+      }
+
       careerStatus.textContent =
         error.message || "Unable to submit your application. Please try again.";
 
