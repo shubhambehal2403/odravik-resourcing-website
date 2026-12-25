@@ -7,55 +7,201 @@
   <title>Careers | Odravik Resourcing</title>
   <meta name="description" content="Explore career opportunities at Odravik Resourcing and apply for open positions.">
 
-  <link rel="stylesheet" href="styles.css?v=20261225-launch-final">
+  <link rel="stylesheet" href="styles.css?v=20261225-careers-card-v2">
 
   <style>
     .jobs-section {
-      max-width: 1100px;
-      margin: 50px auto;
-      padding: 0 20px;
+      max-width: 1120px;
+      margin: 54px auto 70px;
+      padding: 0 24px;
     }
 
     .jobs-section h2 {
-      margin-bottom: 25px;
+      margin: 0 0 26px;
+      color: var(--navy);
+      font-family: Manrope, sans-serif;
+      font-size: clamp(25px, 3vw, 32px);
+      letter-spacing: -.8px;
     }
 
     .jobs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: minmax(0, 1fr);
       gap: 22px;
     }
 
-    .job-card {
-      padding: 25px;
-      border: 1px solid #e5e5e5;
-      border-radius: 12px;
-      background: #ffffff;
+    /* Override the shared site-wide .job-card alignment for vacancy listings. */
+    .jobs-grid .job-card {
+      width: 100%;
+      min-width: 0;
+      padding: 32px 34px;
+      border: 1px solid #e2e6e8;
+      border-top: 3px solid var(--gold);
+      border-radius: 4px;
+      background: #fff;
+      box-shadow: 0 12px 34px rgba(16, 36, 58, .055);
       display: flex;
       flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 0;
+      text-align: left;
+      transition: transform .2s ease, box-shadow .2s ease;
     }
 
-    .job-card h3 {
-      margin: 0 0 12px;
+    .jobs-grid .job-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 42px rgba(16, 36, 58, .09);
+    }
+
+    .job-card-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .job-card-label {
+      color: #9a7b42;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .job-card-department {
+      padding: 6px 10px;
+      background: #f4f1e9;
+      color: #80683c;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .3px;
+    }
+
+    .jobs-grid .job-card h3 {
+      margin: 0 0 19px;
+      color: var(--navy);
+      font-family: Manrope, sans-serif;
+      font-size: clamp(21px, 2.2vw, 27px);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -.6px;
+      text-align: left;
     }
 
     .job-meta {
-      color: #666;
-      font-size: 14px;
-      margin-bottom: 15px;
-      line-height: 1.8;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      gap: 9px;
+      margin: 0 0 22px;
+      color: #526171;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .job-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 11px;
+      background: #f7f8f7;
+      border: 1px solid #e9ecec;
+    }
+
+    .job-meta-item strong {
+      color: #7e8993;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .6px;
+      text-transform: uppercase;
+    }
+
+    .job-meta-item span {
+      color: #26394c;
+      font-weight: 600;
     }
 
     .job-description {
-      margin-bottom: 20px;
-      line-height: 1.7;
-      white-space: pre-line;
+      margin: 0 0 20px;
+      color: #5d6975;
+      font-size: 13px;
+      line-height: 1.85;
+      white-space: normal;
+      text-align: left;
     }
 
-    .job-card button {
-      margin-top: auto;
+    .job-section-label {
+      display: block;
+      margin: 0 0 7px;
+      color: var(--navy);
+      font-family: Manrope, sans-serif;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .job-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+      padding-top: 19px;
+      border-top: 1px solid #e9ecec;
+    }
+
+    .job-card-footer-note {
+      color: #818b94;
+      font-size: 11px;
+    }
+
+    .jobs-grid .job-card button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-width: 155px;
+      margin: 0;
+      padding: 13px 20px;
+      border: 1px solid var(--gold);
+      border-radius: 0;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .5px;
       cursor: pointer;
-      border: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .jobs-grid .job-card button:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 700px) {
+      .jobs-section {
+        margin: 38px auto 50px;
+        padding: 0 16px;
+      }
+
+      .jobs-grid .job-card {
+        padding: 24px 20px;
+      }
+
+      .job-card-footer {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .jobs-grid .job-card button {
+        width: 100%;
+      }
     }
 
     .career-application {
@@ -243,7 +389,7 @@
 </div>
 </footer>
 
-<script src="script.js?v=20261225-launch-final"></script>
+<script src="script.js?v=20261225-careers-card-v2"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -309,42 +455,55 @@
     });
 
     jobsList.innerHTML = jobs.map(function(job) {
+      const metaItems = [
+        ["Location", job.location],
+        ["Employment", job.employment_type],
+        ["Experience", job.experience_required],
+        ["Compensation", job.salary]
+      ].filter(function(item) { return item[1]; });
+
       return `
         <article class="job-card">
+          <div class="job-card-topline">
+            <span class="job-card-label">Career Opportunity</span>
+            ${job.department ? `<span class="job-card-department">${escapeHTML(job.department)}</span>` : ""}
+          </div>
+
           <h3>${escapeHTML(job.title)}</h3>
 
           <div class="job-meta">
-            ${job.department ? "Department: " + escapeHTML(job.department) + "<br>" : ""}
-            ${job.location ? "Location: " + escapeHTML(job.location) + "<br>" : ""}
-            ${job.employment_type ? "Employment: " + escapeHTML(job.employment_type) + "<br>" : ""}
-            ${job.experience_required ? "Experience: " + escapeHTML(job.experience_required) + "<br>" : ""}
-            ${job.salary ? "Compensation: " + escapeHTML(job.salary) : ""}
+            ${metaItems.map(function(item) {
+              return `<span class="job-meta-item"><strong>${escapeHTML(item[0])}</strong><span>${escapeHTML(item[1])}</span></span>`;
+            }).join("")}
           </div>
 
           ${job.description ? `
             <div class="job-description">
+              <span class="job-section-label">Role Overview</span>
               ${formatText(job.description)}
             </div>` : ""}
 
           ${job.responsibilities ? `
             <div class="job-description">
-              <strong>Responsibilities</strong><br>
+              <span class="job-section-label">Responsibilities</span>
               ${formatText(job.responsibilities)}
             </div>` : ""}
 
           ${job.qualifications ? `
             <div class="job-description">
-              <strong>Qualifications</strong><br>
+              <span class="job-section-label">What We're Looking For</span>
               ${formatText(job.qualifications)}
             </div>` : ""}
 
-          <button
-            type="button"
-            class="button gold"
-            onclick="selectJob('${escapeHTML(job.id)}')"
-          >
-            Apply for this Position
-          </button>
+          <div class="job-card-footer">
+            <span class="job-card-footer-note">Interested in this opportunity?</span>
+            <button
+              type="button"
+              onclick="selectJob('${escapeHTML(job.id)}')"
+            >
+              Apply Now <span aria-hidden="true">→</span>
+            </button>
+          </div>
         </article>
       `;
     }).join("");
