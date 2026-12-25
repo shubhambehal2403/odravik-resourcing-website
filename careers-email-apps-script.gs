@@ -27,7 +27,7 @@ function doPost(e) {
     }
 
     MailApp.sendEmail({
-      to:"shubham.behal@odravikresourcing.com",
+      to:"careers@odravikresourcing.com",
       subject:"New Careers Application – " + name + " | " + job,
       body:"A new application has been submitted.\n\nName: " + name +
         "\nEmail: " + email +
