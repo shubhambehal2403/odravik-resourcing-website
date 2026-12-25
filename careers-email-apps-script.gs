@@ -38,7 +38,7 @@ function doPost(e) {
     const jobTitle = cleanText(data.job_title, 180);
     const applicationId = cleanText(data.application_id, 100);
 
-    if (!applicantName || !applicantEmail || !applicantPhone || !jobTitle || !applicationId) {
+    if (!applicantName || !applicantEmail || !applicantPhone || !jobTitle) {
       return jsonResponse({
         ok: false,
         error: "Missing required application details."
@@ -60,7 +60,6 @@ function doPost(e) {
     const safeEmail = escapeHtml(applicantEmail);
     const safePhone = escapeHtml(applicantPhone);
     const safeJob = escapeHtml(jobTitle);
-    const safeApplicationId = escapeHtml(applicationId);
     const timestamp = Utilities.formatDate(
       new Date(),
       Session.getScriptTimeZone() || "Asia/Kolkata",
@@ -87,8 +86,7 @@ function doPost(e) {
       '<tr><td><strong>Email</strong></td><td>' + safeEmail + '</td></tr>' +
       '<tr><td><strong>Phone</strong></td><td>' + safePhone + '</td></tr>' +
       '<tr><td><strong>Position</strong></td><td>' + safeJob + '</td></tr>' +
-      '<tr><td><strong>Application reference</strong></td><td>' + safeApplicationId + '</td></tr>' +
-      '<tr><td><strong>Received</strong></td><td>' + escapeHtml(timestamp) + '</td></tr>' +
+      '      '<tr><td><strong>Received</strong></td><td>' + escapeHtml(timestamp) + '</td></tr>' +
       '</table>' +
       '<p>The CV is saved in the private Supabase <code>candidate-cvs</code> bucket. ' +
       'Sign in to the Odravik Careers Admin Dashboard to review this application and download the CV.</p>' +
