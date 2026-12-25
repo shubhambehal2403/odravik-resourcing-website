@@ -4,12 +4,19 @@ This repository uses a Cloudflare Worker with Static Assets. The candidate porta
 
 ## 1. Create the D1 database
 
-The Wrangler configuration declares a D1 resource named `odravik-candidates` with the Worker binding `DB`. Cloudflare's current Wrangler deployment flow can provision configured D1 resources when the Worker is deployed without a database ID. The created resource may be prefixed with the Worker name. After deployment, check **Storage & databases → D1** and open the D1 database associated with this Worker.
+Create the D1 database in the Cloudflare dashboard before deploying the final Worker configuration:
 
-Open the database's SQL Console and run the complete SQL in:
+1. Open **Storage & databases → D1 SQL database**.
+2. Select **Create Database**.
+3. Name it `odravik-candidates` and create it.
+4. Open the new database's details and copy its **Database ID**. This ID is not a password; send it here so I can add it to `wrangler.jsonc` under the `DB` binding.
+
+Cloudflare requires a `database_id` in the Wrangler D1 binding configuration. The Worker cannot deploy correctly with that field missing. See the [official D1 creation and binding instructions](https://developers.cloudflare.com/d1/get-started/).
+
+After the database ID has been added to the repository and the Worker is deployed, open the database's SQL Console and run the complete SQL in:
 `migrations/0001_candidates.sql`
 
-This creates the candidate records table and rate-limit table. If your GitHub deployment setup does not automatically provision the D1 resource, create it in the dashboard, then add it to the Worker's bindings with variable name `DB`.
+This creates the candidate records table and rate-limit table.
 
 ## 2. Create the private R2 bucket
 
