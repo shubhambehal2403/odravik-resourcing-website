@@ -114,15 +114,27 @@
 .network-register-button{margin-top:2px}
 
 
-/* Homepage launch update: larger transparent brand logo */
-.site-header{height:112px}
-.brand-logo{width:148px;height:108px;background:transparent;object-fit:contain}
+/* Tagline-free brand logo, enlarged slightly for clearer header presence */
+.site-header{height:120px}
+.brand-logo{width:160px;height:116px;background:transparent;object-fit:contain}
 @media(max-width:760px){
-  .site-header{height:90px}
-  .nav{top:90px}
-  .brand-logo{width:110px;height:82px}
+  .site-header{height:96px}
+  .nav{top:96px}
+  .brand-logo{width:118px;height:86px}
 }
 
 
 /* Keep the tagline-free logo legible on the dark footer background. */
 .footer .brand-logo{filter:brightness(0) invert(1)}
+
+
+/* Homepage additional-services strip and trust-bar readability */
+.hero-services{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:570px;margin-top:18px}
+.hero-services-label{flex:0 0 100%;font-size:9px;font-weight:700;letter-spacing:1.8px;color:var(--gold-light)}
+.hero-services-item{display:inline-flex;align-items:center;padding:6px 10px;border:1px solid #496176;color:#dbe3ea;font-size:10px;line-height:1.4}
+.trust-strip span b{display:block;font-size:12px;line-height:1.4}
+.trust-strip span p{margin:5px 0 0;color:var(--muted);font-size:10px;font-weight:400;line-height:1.5}
+@media(max-width:760px){
+  .hero-services{gap:7px}
+  .hero-services-item{padding:6px 8px;font-size:9px}
+}
