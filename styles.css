@@ -104,3 +104,11 @@
 .zoho-job-seeker-embed iframe{display:block;width:100%;height:2800px;border:0;background:#fff;overflow:hidden}
 @media(max-width:900px){.zoho-job-seeker-embed iframe{height:2950px}}
 @media(max-width:700px){.zoho-job-seeker-embed iframe{height:3150px}}
+
+
+/* NETWORK REGISTRATION DIRECT LINK */
+.network-registration-card{background:#fff;border:1px solid var(--line);padding:38px 34px;min-height:320px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.network-registration-card h3{font-family:Manrope,sans-serif;font-size:25px;line-height:1.25;color:var(--navy);margin:0 0 14px}
+.network-registration-card>p:not(.eyebrow):not(.fine-print){font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 22px}
+.network-registration-card .fine-print{margin-top:14px}
+.network-register-button{margin-top:2px}
