@@ -58,39 +58,3 @@ if(networkForm){networkForm.addEventListener('submit',e=>{e.preventDefault();con
 (function(){const params=new URLSearchParams(window.location.search);const service=params.get("service");if(!service)return;const select=document.querySelector("#contact-form select[name=type]");if(select){const option=document.createElement("option");option.value=service;option.textContent=service;option.selected=true;select.appendChild(option);}})();
 
 
-// SECURE JOB SEEKER PROFILE SUBMISSION
-const jobSeekerForm = document.querySelector('#job-seeker-form');
-if (jobSeekerForm) {
-  jobSeekerForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (!jobSeekerForm.reportValidity()) return;
-
-    const submitButton = jobSeekerForm.querySelector('button[type="submit"]');
-    const status = document.querySelector('#job-seeker-status');
-    const originalLabel = submitButton ? submitButton.textContent : 'Submit Profile & CV';
-    if (submitButton) {
-      submitButton.disabled = true;
-      submitButton.textContent = 'Submitting securely...';
-    }
-    if (status) status.textContent = 'Uploading your profile and CV securely. Please keep this page open.';
-
-    try {
-      const response = await fetch('/api/candidates', {
-        method: 'POST',
-        body: new FormData(jobSeekerForm),
-        credentials: 'same-origin'
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || 'Your profile could not be submitted. Please try again.');
-      jobSeekerForm.reset();
-      if (status) status.textContent = 'Thank you. Your profile and CV have been submitted successfully to Odravik Resourcing.';
-    } catch (error) {
-      if (status) status.textContent = error.message || 'Something went wrong. Please try again later.';
-    } finally {
-      if (submitButton) {
-        submitButton.disabled = false;
-        submitButton.textContent = originalLabel;
-      }
-    }
-  });
-}
