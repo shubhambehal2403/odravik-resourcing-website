@@ -4,12 +4,12 @@ This repository uses a Cloudflare Worker with Static Assets. The candidate porta
 
 ## 1. Create the D1 database
 
-Create the D1 database in the Cloudflare dashboard before deploying the final Worker configuration:
+The D1 database has been created in Cloudflare as `odravik-candidate-db-01`. Its ID is now recorded in `wrangler.jsonc` under the `DB` binding. Create the D1 database in the Cloudflare dashboard before deploying the final Worker configuration:
 
 1. Open **Storage & databases → D1 SQL database**.
 2. Select **Create Database**.
-3. Name it `odravik-candidates` and create it.
-4. Open the new database's details and copy its **Database ID**. This ID is not a password; send it here so I can add it to `wrangler.jsonc` under the `DB` binding.
+3. Name it `odravik-candidate-db-01` and create it.
+4. Open the new database's details and copy its **Database ID** and add it to the `database_id` field for the `DB` binding in `wrangler.jsonc`. The current database ID is already added.
 
 Cloudflare requires a `database_id` in the Wrangler D1 binding configuration. The Worker cannot deploy correctly with that field missing. See the [official D1 creation and binding instructions](https://developers.cloudflare.com/d1/get-started/).
 
@@ -30,7 +30,7 @@ The repository's `wrangler.jsonc` already declares both bindings:
 
 | Resource | Binding / variable name | Resource name |
 |---|---|---|
-| D1 database | `DB` | `odravik-candidates` |
+| D1 database | `DB` | `odravik-candidate-db-01` |
 | R2 bucket | `CANDIDATE_CVS` | `odravik-candidate-cvs` |
 
 After deployment, open **Workers & Pages → odravik-resourcing-website → Bindings** and confirm both bindings exist. If they do not, add them there and redeploy. Cloudflare documents D1 Worker bindings in its [D1 remote development guide](https://developers.cloudflare.com/d1/best-practices/remote-development/).
